@@ -12,6 +12,12 @@
   "logo": "",
   "dependencies": [
     {
+      "publisher": "Haddley",
+      "name": "Customer Locations",
+      "id": "90c1e552-7c44-421d-826e-1920d5be55de",
+      "version": "1.0.0.0"
+    },
+    {
       "publisher": "Microsoft",
       "name": "Library Assert",
       "id": "dd0be2ea-f733-4d65-bb34-a28f4624fb14",
