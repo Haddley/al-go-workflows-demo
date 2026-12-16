@@ -2,7 +2,7 @@
   "id": "ed1bac72-b7ee-4797-9966-51ac71294c51",
   "name": "Customer Locations Tests",
   "publisher": "Haddley",
-  "version": "1.2.0.0",
+  "version": "1.3.0.0",
   "brief": "",
   "description": "",
   "privacyStatement": "",
@@ -15,7 +15,7 @@
       "publisher": "Haddley",
       "name": "Customer Locations",
       "id": "90c1e552-7c44-421d-826e-1920d5be55de",
-      "version": "1.2.0.0"
+      "version": "1.3.0.0"
     },
     {
       "publisher": "Microsoft",
