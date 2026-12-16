@@ -2,7 +2,7 @@
   "id": "1db27380-3491-4a93-9bbe-580f42ab7962",
   "name": "Maths Tests",
   "publisher": "Haddley",
-  "version": "1.0.0.0",
+  "version": "1.1.0.0",
   "brief": "",
   "description": "",
   "privacyStatement": "",
@@ -15,7 +15,7 @@
       "publisher": "Haddley",
       "name": "Maths",
       "id": "53e8e1cb-d9ec-486c-9b60-361375ca800a",
-      "version": "1.0.0.0"
+      "version": "1.1.0.0"
     },
     {
       "publisher": "Microsoft",
