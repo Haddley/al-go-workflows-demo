@@ -10,9 +10,11 @@ function ShowLocation(latitude, longitude, customerName) {
 
         map = L.map(mapDiv);
 
-        // The map style: satellite pictures
-        L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-            attribution: 'Tiles &copy; Esri'
+        // The map style: Google hybrid, satellite pictures with road and place names
+        L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+            subdomains: ['0', '1', '2', '3'],
+            maxZoom: 20,
+            attribution: 'Map data &copy; Google'
         }).addTo(map);
     }
 
