@@ -31,9 +31,11 @@ page 50200 "Customer Map FactBox"
     end;
 
     local procedure ShowCustomer()
+    var
+        MapStyle: Codeunit "Map Style";
     begin
         if MapIsReady then
-            CurrPage.Map.ShowLocation(Rec.Latitude, Rec.Longitude, Rec.Name);
+            CurrPage.Map.ShowLocation(Rec.Latitude, Rec.Longitude, Rec.Name, MapStyle.TileUrl());
     end;
 
     var

@@ -93,6 +93,18 @@ codeunit 50250 "Customer Location Tests"
         Assert.AreEqual(-87.6298, Customer.Longitude, 'Longitude');
     end;
 
+    [Test]
+    procedure TheMapAsksForTheRoadMapStyle()
+    var
+        MapStyle: Codeunit "Map Style";
+    begin
+        // [THEN] the tile address asks Google for style r
+        Assert.IsTrue(StrPos(MapStyle.TileUrl(), 'lyrs=r&') > 0, 'The map should ask for style r');
+
+        // [THEN] and no longer for the hybrid style y
+        Assert.AreEqual(0, StrPos(MapStyle.TileUrl(), 'lyrs=y&'), 'The map should not ask for style y');
+    end;
+
     local procedure CreateCustomer(var Customer: Record Customer; CustomerNo: Code[20]; CustomerCity: Text[30])
     begin
         Customer.Init();
