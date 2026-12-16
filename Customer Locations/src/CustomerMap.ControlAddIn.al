@@ -12,5 +12,5 @@ controladdin "Customer Map"
     StartupScript = 'map/Startup.js';
 
     event ControlReady();
-    procedure ShowLocation(Latitude: Decimal; Longitude: Decimal; CustomerName: Text);
+    procedure ShowLocation(Latitude: Decimal; Longitude: Decimal; CustomerName: Text; TileUrl: Text);
 }

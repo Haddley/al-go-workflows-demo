@@ -1,7 +1,7 @@
 var map;
 var marker;
 
-function ShowLocation(latitude, longitude, customerName) {
+function ShowLocation(latitude, longitude, customerName, tileUrl) {
     if (!map) {
         var container = document.getElementById('controlAddIn');
         var mapDiv = document.createElement('div');
@@ -10,8 +10,8 @@ function ShowLocation(latitude, longitude, customerName) {
 
         map = L.map(mapDiv);
 
-        // The map style: Google hybrid, satellite pictures with road and place names
-        L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+        // The map style comes from AL, so that an AL test can check it
+        L.tileLayer(tileUrl, {
             subdomains: ['0', '1', '2', '3'],
             maxZoom: 20,
             attribution: 'Map data &copy; Google'

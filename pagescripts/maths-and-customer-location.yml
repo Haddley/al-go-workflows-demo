@@ -1,0 +1,93 @@
+name: Recording
+description: Test recording
+telemetryId: 8903695e-79f2-4448-b28e-ef51ccc9e887
+start:
+  profile: BUSINESS MANAGER
+steps:
+  - type: navigate
+    target:
+      - page: Maths Calculator
+    description: Navigate to Maths Calculator
+  - type: page-shown
+    source:
+      page: Maths Calculator
+    modal: false
+    runtimeId: bch
+    description: Page <caption>Maths Calculator</caption> was shown.
+  - type: validate
+    target:
+      - page: Maths Calculator
+        runtimeRef: bch
+      - field: DistanceKm
+    operation: =
+    value: 947.5
+    description: Validate <caption>Distance (km)</caption> <operation>is</operation>
+      <value>947.50</value>
+  - type: validate
+    target:
+      - page: Maths Calculator
+        runtimeRef: bch
+      - field: Percent
+    operation: =
+    value: 12.5
+    description: Validate <caption>Percent</caption> <operation>is</operation>
+      <value>12.50</value>
+  - type: close-page
+    target:
+      - page: Maths Calculator
+        runtimeRef: bch
+    description: Close page <caption>Maths Calculator</caption>
+  - type: page-closed
+    source:
+      page: Maths Calculator
+    runtimeId: bch
+    description: Page <caption>Maths Calculator</caption> was closed.
+  - type: navigate
+    target:
+      - page: Customer List
+    description: Navigate to Customers
+  - type: page-shown
+    source:
+      page: Customer List
+    modal: false
+    runtimeId: bde
+    description: Page <caption>Customers</caption> was shown.
+  - type: set-current-row
+    target:
+      - page: Customer List
+        runtimeRef: bde
+      - repeater: Control1
+    targetRecord:
+      relative: 1
+    description: Set current row in <caption>Control1</caption>
+  - type: invoke
+    target:
+      - page: Customer List
+        runtimeRef: bde
+      - repeater: Control1
+    invokeType: Edit
+    description: Invoke row on <caption>Control1</caption>
+  - type: page-shown
+    source:
+      page: Customer Card
+    modal: false
+    runtimeId: bps
+    description: Page <caption>Customer Card</caption> was shown.
+  - type: validate
+    target:
+      - page: Customer Card
+        runtimeRef: bps
+      - field: DistanceFromCompany
+    operation: =
+    value: 947.5
+    description: Validate <caption>Distance from us (km)</caption>
+      <operation>is</operation> <value>947.50</value>
+  - type: validate
+    target:
+      - page: Customer Card
+        runtimeRef: bps
+      - field: Latitude
+    operation: =
+    value: 41.8781
+    description: Validate <caption>Latitude</caption> <operation>is</operation>
+      <value>41.8781</value>
