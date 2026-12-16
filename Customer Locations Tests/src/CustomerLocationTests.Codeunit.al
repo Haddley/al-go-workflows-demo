@@ -77,6 +77,22 @@ codeunit 50250 "Customer Location Tests"
         Assert.AreNearlyEqual(947.5, CityCoordinates.DistanceFromCompanyInKm(Customer), 1, 'Atlanta to Chicago');
     end;
 
+    [Test]
+    procedure ChangingTheCityMovesTheLocation()
+    var
+        Customer: Record Customer;
+    begin
+        // [GIVEN] a test customer with no location
+        CreateCustomer(Customer, 'TEST-MOVE', '');
+
+        // [WHEN] the city is entered
+        Customer.Validate(City, 'Chicago');
+
+        // [THEN] the location follows it
+        Assert.AreEqual(41.8781, Customer.Latitude, 'Latitude');
+        Assert.AreEqual(-87.6298, Customer.Longitude, 'Longitude');
+    end;
+
     local procedure CreateCustomer(var Customer: Record Customer; CustomerNo: Code[20]; CustomerCity: Text[30])
     begin
         Customer.Init();

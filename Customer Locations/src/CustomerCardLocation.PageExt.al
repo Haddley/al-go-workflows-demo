@@ -31,6 +31,14 @@ pageextension 50200 "Customer Card Location" extends "Customer Card"
                 }
             }
         }
+        addfirst(factboxes)
+        {
+            part(CustomerMap; "Customer Map FactBox")
+            {
+                ApplicationArea = All;
+                SubPageLink = "No." = field("No.");
+            }
+        }
     }
 
     actions

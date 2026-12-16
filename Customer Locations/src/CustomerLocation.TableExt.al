@@ -22,5 +22,19 @@ tableextension 50200 "Customer Location" extends Customer
             MinValue = -180;
             MaxValue = 180;
         }
+
+        // When the City changes, move the customer on the map
+        modify(City)
+        {
+            trigger OnAfterValidate()
+            var
+                CityCoordinates: Codeunit "City Coordinates";
+            begin
+                if not CityCoordinates.SetLocationFromCity(Rec) then begin
+                    Rec.Latitude := 0;
+                    Rec.Longitude := 0;
+                end;
+            end;
+        }
     }
 }
